@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios CSS3</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        h2 {
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+
+        .galeria {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .contenedor-img {
+            width: 200px;
+            height: 200px;
+            overflow: hidden;
+            border: 2px solid #ddd;
+        }
+
+        .contenedor-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 0.3s ease;
+        }
+
+        .contenedor-img img:hover {
+            filter: grayscale(100%);
+        }
+
+        .contenedor-tarjetas {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .tarjeta {
+            width: 250px;
+            background: white;
+            padding-bottom: 10px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .tarjeta img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #ccc;
+            transition: clip-path 0.5s ease;
+        }
+
+        .forma-circulo {
+            clip-path: circle(50% at 50% 50%);
+        }
+
+        .forma-poligono {
+            clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+        }
+
+        .forma-elipse {
+            clip-path: ellipse(50% 40% at 50% 50%);
+        }
+
+        .tarjeta:hover img {
+            clip-path: inset(0);
+        }
+
+        .contenedor-boton {
+            height: 150px;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-animado {
+            background-color: blue;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            animation-name: aparecerAbajo;
+            animation-duration: 1s;
+            animation-fill-mode: forwards;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .btn-animado:hover {
+            scale: 1.1;
+            background-color: darkblue;
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes aparecerAbajo {
+            from {
+                opacity: 0;
+                translate: 0 100px;
+            }
+
+            to {
+                opacity: 1;
+                translate: 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>1. Galería </h2>
+    <div class="galeria">
+        <div class="contenedor-img"><img src="img/ina.png" alt="Img 1"></div>
+        <div class="contenedor-img"><img src="img/az.png" alt="Img 2"></div>
+        <div class="contenedor-img"><img src="img/fes.png" alt="Img 3"></div>
+        <div class="contenedor-img"><img src="img/zas.png" alt="Img 4"></div>
+    </div>
+
+    <h2>2. Tarjetas con Formas</h2>
+    <div class="contenedor-tarjetas">
+        <div class="tarjeta">
+            <img src="img/circulo.png" class="forma-circulo" alt="Círculo">
+            <h3>Círculo</h3>
+        </div>
+        <div class="tarjeta">
+            <img src="img/rom.png" class="forma-poligono" alt="Polígono">
+            <h3>Polígono</h3>
+        </div>
+        <div class="tarjeta">
+            <img src="img/eli.png" class="forma-elipse" alt="Elipse">
+            <h3>Elipse</h3>
+        </div>
+    </div>
+
+    <h2>3. Botón Animado</h2>
+    <div class="contenedor-boton">
+        <button class="btn-animado">Botón Azul</button>
+    </div>
+
+</body>
+
+</html>
